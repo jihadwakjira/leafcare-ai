@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Analyse a valid crop leaf image",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "leaf photo upload",
+      "AI image classification",
+      "visible result and next-step guidance"
+    ],
+    "description": "Verifies a user can submit a leaf photo and receive a broad possible-match result with safe guidance.",
+    "steps": [
+      "Open the LeafCare AI page",
+      "Choose a valid crop leaf image",
+      "Select Analyse crop leaf"
+    ],
+    "expected": "A possible-match category, guidance text, and an AI limitation notice appear."
+  },
+  {
+    "name": "Reject a non-image file",
+    "viewport": "mobile",
+    "covers": ["file type validation", "invalid upload guardrail"],
+    "description": "Verifies unsupported file types are rejected with a visible message.",
+    "steps": [
+      "Open the upload control",
+      "Choose a non-image file if available"
+    ],
+    "expected": "The page shows a clear message requesting a JPG, PNG, or WEBP leaf image and does not start analysis."
+  },
+  {
+    "name": "Recover from an unclear image result",
+    "viewport": "desktop",
+    "covers": [
+      "uncertain image handling",
+      "retake photo guidance",
+      "analyse another leaf"
+    ],
+    "description": "Verifies uncertain image classification is presented cautiously and the user can start again.",
+    "steps": [
+      "Upload a blurry or non-leaf image",
+      "Run the analysis",
+      "Select Analyse another leaf"
+    ],
+    "expected": "The result explains that the image is unclear and suggests retaking it; the upload area resets for another image."
+  },
+  {
+    "name": "Show a safe message when the analysis service fails",
+    "viewport": "mobile",
+    "covers": ["AI service failure handling", "visible error and retry path"],
+    "description": "Verifies the user receives a visible error when the image analysis endpoint is unavailable.",
+    "steps": [
+      "Open the app while the analysis service is unavailable",
+      "Upload a valid leaf photo",
+      "Start analysis"
+    ],
+    "expected": "A visible retry-later error appears and no disease result is presented as confirmed."
+  }
+]
