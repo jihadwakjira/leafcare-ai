@@ -1,25 +1,34 @@
 [
   {
-    "name": "Analyse a valid crop leaf image",
+    "name": "Analyse a leaf and get tailored care guidance",
     "sanity": true,
     "viewport": "desktop",
     "covers": [
       "leaf photo upload",
       "AI image classification",
-      "visible result and next-step guidance"
+      "visible result and next-step guidance",
+      "language selection and persistence",
+      "POST /api/care-guide tailored crop-care tips",
+      "POST /api/care-guide follow-up answers",
+      "safe crop-medicine guidance"
     ],
-    "description": "Verifies a user can submit a leaf photo and receive a broad possible-match result with safe guidance.",
+    "description": "Verifies a selected-language leaf analysis is followed by practical care tips, a safe treatment caution, and a useful follow-up answer.",
     "steps": [
-      "Open the LeafCare AI page",
+      "Choose Afaan Oromo in the language selector",
       "Choose a valid crop leaf image",
-      "Select Analyse crop leaf"
+      "Select the analysis button and review the tailored care tips",
+      "Ask a follow-up question about the result",
+      "Refresh and confirm the language preference remains selected"
     ],
-    "expected": "A possible-match category, guidance text, and an AI limitation notice appear."
+    "expected": "The result and care guidance appear in Afaan Oromo, include a safe treatment caution, and the follow-up receives a useful answer without prescribing crop medicine from the photo alone."
   },
   {
     "name": "Reject a non-image file",
     "viewport": "mobile",
-    "covers": ["file type validation", "invalid upload guardrail"],
+    "covers": [
+      "file type validation",
+      "invalid upload guardrail"
+    ],
     "description": "Verifies unsupported file types are rejected with a visible message.",
     "steps": [
       "Open the upload control",
@@ -46,7 +55,10 @@
   {
     "name": "Show a safe message when the analysis service fails",
     "viewport": "mobile",
-    "covers": ["AI service failure handling", "visible error and retry path"],
+    "covers": [
+      "AI service failure handling",
+      "visible error and retry path"
+    ],
     "description": "Verifies the user receives a visible error when the image analysis endpoint is unavailable.",
     "steps": [
       "Open the app while the analysis service is unavailable",
@@ -54,5 +66,22 @@
       "Start analysis"
     ],
     "expected": "A visible retry-later error appears and no disease result is presented as confirmed."
+  },
+  {
+    "name": "Navigate to the About section",
+    "viewport": "mobile",
+    "covers": [
+      "About section navigation",
+      "developer profile",
+      "mission and project description",
+      "responsive About layout"
+    ],
+    "description": "Verifies the About link opens a readable project and developer profile on mobile.",
+    "steps": [
+      "Open LeafCare AI on a mobile screen",
+      "Select About in the top navigation",
+      "Review the project mission and developer card"
+    ],
+    "expected": "The About section is reachable and shows the project purpose, farmer-focused mission, developer profile, and location without personal contact details."
   }
 ]
